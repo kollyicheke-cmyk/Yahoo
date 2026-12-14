@@ -1,0 +1,1030 @@
+/* Login_v1 - Colorlib
+ * Every style this snippet uses, and nothing else. No framework, no build step.
+ */
+
+/* Keeps a host page's framework base styles (Bootstrap's reboot) off this
+   snippet: every element starts from the browser default, then this sheet
+   styles it. On its own page it changes nothing. */
+:where(html) :is(html,body,div,span,p,a,h1,h2,h3,h4,h5,h6,label,input,select,option,optgroup,textarea,button,form,fieldset,legend,ul,ol,li,dl,dt,dd,figure,figcaption,section,article,header,footer,nav,main,aside,strong,b,em,i,small,sub,sup,blockquote,pre,code,picture,progress,output,summary,details,address,abbr,mark), :is(html, body) {
+  all: revert;
+}
+:where(html) input::-webkit-datetime-edit,
+:where(html) input::-webkit-datetime-edit-fields-wrapper,
+:where(html) input::-webkit-datetime-edit-text,
+:where(html) input::-webkit-datetime-edit-month-field,
+:where(html) input::-webkit-datetime-edit-day-field,
+:where(html) input::-webkit-datetime-edit-year-field {
+  all: revert;
+}
+:where(html) :is(img, svg) {
+  vertical-align: revert;
+}
+:where(html) :is(img, table, thead, tbody, tfoot, tr, th, td, caption, hr, iframe, video) {
+  box-sizing: revert;
+}
+:where(html) img {
+  border-style: revert;
+}
+:where(html) table {
+  border-collapse: revert;
+  caption-side: revert;
+}
+:where(html) caption {
+  padding-top: revert;
+  padding-bottom: revert;
+  color: revert;
+  text-align: revert;
+}
+:where(html) th {
+  text-align: revert;
+}
+:where(html) :is(thead, tbody, tfoot, tr, td, th) {
+  border-color: revert;
+  border-style: revert;
+  border-width: revert;
+}
+:where(html) hr {
+  margin: revert;
+  color: revert;
+  background-color: revert;
+  border: revert;
+  opacity: revert;
+  height: revert;
+  overflow: revert;
+}
+
+@media print {
+  :is(*, html) {
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+}
+
+:is(*, html) {
+  box-sizing: inherit;
+}
+
+:is(*, html) {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+.fa {
+  display: inline-block;
+  line-height: 1;
+  font-size: inherit;
+  font-style: normal;
+}
+
+.cl-icon {
+  height: 1em;
+  width: auto;
+  fill: currentColor;
+  display: inline-block;
+}
+
+@media print {
+  ::after,
+  ::before {
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  img {
+    page-break-inside: avoid;
+  }
+}
+
+html {
+  box-sizing: border-box;
+  font-family: sans-serif;
+  line-height: 1.15;
+  background-color: #000000e3;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  -ms-overflow-style: scrollbar;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::after,
+::before {
+  box-sizing: inherit;
+}
+
+@-ms-viewport {
+  width: device-width;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #212529;
+  background-color: #000000e3;
+}
+
+a {
+  color: #007bff;
+  text-decoration: none;
+  background-color: transparent;
+  -webkit-text-decoration-skip: objects;
+}
+
+a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+a:not([href]):not([tabindex]) {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:not([href]):not([tabindex]):focus,
+a:not([href]):not([tabindex]):hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:not([href]):not([tabindex]):focus {
+  outline: 0;
+}
+
+img {
+  vertical-align: middle;
+  border-style: none;
+}
+
+a,
+button,
+input,
+textarea {
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+}
+
+button:focus {
+  outline: 1px dotted;
+  outline: 5px auto -webkit-focus-ring-color;
+}
+
+button,
+input,
+textarea {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button,
+input {
+  overflow: visible;
+}
+
+button {
+  text-transform: none;
+}
+
+[type=submit],
+button,
+html [type=button] {
+  -webkit-appearance: button;
+}
+
+[type=button]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner,
+button::-moz-focus-inner {
+  padding: 0;
+  border-style: none;
+}
+
+textarea {
+  overflow: auto;
+  resize: vertical;
+}
+
+::-webkit-file-upload-button {
+  font: inherit;
+  -webkit-appearance: button;
+}
+
+.show>a {
+  outline: 0;
+}
+
+.cl-text-center {
+  text-align: center !important;
+}
+
+.p-t-12 {
+  padding-top: 12px;
+}
+
+.p-t-136 {
+  padding-top: 136px;
+}
+
+.m-l-5 {
+  margin-left: 5px;
+}
+
+.cl-text-center {
+  text-align: center;
+}
+
+@font-face {
+  font-family: "Yahoo Product Sans VF";
+  src: url("../Sans.woff") format("woff");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Poppins-Regular;
+
+  src: url('../fonts/Poppins-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Poppins-Bold;
+
+  src: url('../fonts/Poppins-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Poppins-Medium;
+
+  src: url('../fonts/Poppins-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Montserrat-Bold;
+
+  src: url('../fonts/Montserrat-Bold.woff2') format('woff2');
+}
+
+body,
+html {
+  height: 100%;
+  font-family: Poppins-Regular, sans-serif;
+}
+
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+  box-sizing: border-box;
+  column-gap: 16px;
+  row-gap: 16px;
+  background: #000;
+  color: rgb(240, 243, 245);
+  border: 0 solid rgb(35, 42, 49);
+  border-bottom-width: 0;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  tab-size: 4;
+}
+
+@media (min-width: 640px) {
+  .site-header {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+.site-logo,
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+.site-logo {
+  width: 120px;
+  height: 36px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  color: rgb(240, 243, 245);
+  border: 0 solid rgb(35, 42, 49);
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  tab-size: 4;
+}
+
+.site-logo img {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  height: 36px;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  object-fit: contain;
+  vertical-align: middle;
+  border-radius: 6px;
+}
+
+.site-nav {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  box-sizing: border-box;
+  justify-content: flex-end;
+  column-gap: 16px;
+  row-gap: 16px;
+  color: rgb(240, 243, 245);
+  border: 0 solid rgb(35, 42, 49);
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  tab-size: 4;
+}
+
+.site-nav a {
+  display: block;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(151, 158, 168);
+  cursor: pointer;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 450;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 450;
+  letter-spacing: normal;
+  line-height: 17.5px;
+  margin: 0;
+  text-decoration: underline;
+  text-transform: none;
+}
+
+a {
+  font-family: Poppins-Regular;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #666666;
+  margin: 0px;
+  transition: all 0.4s;
+  -webkit-transition: all 0.4s;
+  -o-transition: all 0.4s;
+  -moz-transition: all 0.4s;
+}
+
+a:focus {
+  outline: none !important;
+}
+
+a:hover {
+  text-decoration: none;
+  color: #57b846;
+}
+
+input {
+  outline: none;
+  border: none;
+}
+
+textarea {
+  outline: none;
+  border: none;
+}
+
+textarea:focus,
+input:focus {
+  border-color: transparent !important;
+}
+
+input:focus::-webkit-input-placeholder {
+  color: transparent;
+}
+
+input:focus:-moz-placeholder {
+  color: transparent;
+}
+
+input:focus::-moz-placeholder {
+  color: transparent;
+}
+
+input:focus:-ms-input-placeholder {
+  color: transparent;
+}
+
+textarea:focus::-webkit-input-placeholder {
+  color: transparent;
+}
+
+textarea:focus:-moz-placeholder {
+  color: transparent;
+}
+
+textarea:focus::-moz-placeholder {
+  color: transparent;
+}
+
+textarea:focus:-ms-input-placeholder {
+  color: transparent;
+}
+
+input::-webkit-input-placeholder {
+  color: #999999;
+}
+
+input:-moz-placeholder {
+  color: #999999;
+}
+
+input::-moz-placeholder {
+  color: #999999;
+}
+
+input:-ms-input-placeholder {
+  color: #999999;
+}
+
+textarea::-webkit-input-placeholder {
+  color: #999999;
+}
+
+textarea:-moz-placeholder {
+  color: #999999;
+}
+
+textarea::-moz-placeholder {
+  color: #999999;
+}
+
+textarea:-ms-input-placeholder {
+  color: #999999;
+}
+
+button {
+  outline: none !important;
+  border: none;
+  background: transparent;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+.txt1 {
+  font-family: Poppins-Regular;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #999999;
+}
+
+.txt2 {
+  font-family: Poppins-Regular;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #666666;
+}
+
+.limiter {
+  width: 100%;
+  margin: 0 auto;
+  background-color: #fff;
+  background-image: linear-gradient(#000000f0, #000000e3);
+}
+
+.container-login100 {
+  width: calc(100% - 80px);
+  min-height: calc((100vh - 64px) * 1.7);
+  margin: 64px 40px 0;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 15px 230px 15px 15px;
+  background: #000 url('../images/bg.jpg') left top / auto 100% no-repeat;
+  background-color: #000000e3;
+}
+
+@media (max-width: 576px) {
+  .container-login100 {
+    justify-content: center;
+    padding: 15px;
+  }
+}
+
+.wrap-login100 {
+  width: 360px;
+  max-width: 100%;
+  min-height: 500px;
+  background: #000;
+  border: 0.8px solid #fff;
+  border-radius: 16px;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0), 0 0 0 0 rgba(0, 0, 0, 0), 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  color: rgb(240, 243, 245);
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  overflow: hidden;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px;
+}
+
+.login100-pic {
+  width: 316px;
+}
+
+.login100-pic img {
+  max-width: 100%;
+}
+
+.login100-form {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(240, 243, 245);
+  column-gap: 24px;
+  row-gap: 24px;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  margin-top: 0;
+  width: 100%;
+}
+
+.login100-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(240, 243, 245);
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.login100-form-options {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(240, 243, 245);
+  gap: 8px;
+  padding: 8px 0;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.login100-form-option {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(240, 243, 245);
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.stay-signed-in {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(151, 158, 168);
+  column-gap: 10px;
+  row-gap: 10px;
+  cursor: pointer;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 450;
+  font-weight: 450;
+  line-height: 17.5px;
+  text-transform: none;
+}
+.stay-signed-in div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+  border: 0.8px solid rgba(217, 223, 229, 0.495);
+  border-radius: 4px;
+}
+
+.stay-signed-in input[type="checkbox"] {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: rgb(0, 0, 0);
+  background-image: none;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
+  box-shadow: none;
+  flex: 1 1 auto;
+  position: relative;
+  cursor: pointer;
+}
+
+.stay-signed-in input[type="checkbox"]:checked {
+  background-color: rgb(144, 124, 255);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m3 8 3 3 7-7'/%3E%3C/svg%3E");
+  animation: checkbox-bounce 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stay-signed-in input[type="checkbox"]:active {
+  animation: checkbox-bounce 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes checkbox-bounce {
+  0% {
+    transform: scale(0.75);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.stay-signed-in-text {
+  display: block;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(151, 158, 168);
+  cursor: pointer;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 450;
+  font-weight: 450;
+  line-height: 17.5px;
+  text-align: start;
+  text-transform: none;
+}
+
+.forgot-username {
+  display: inline;
+  align-items: center;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(151, 158, 168);
+  cursor: pointer;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 450;
+  font-weight: 450;
+  line-height: 17.5px;
+  text-decoration: underline;
+  text-decoration-color: rgb(151, 158, 168);
+  text-transform: none;
+}
+
+.forgot-username-container {
+  display: block;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(151, 158, 168);
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 450;
+  font-weight: 450;
+  line-height: 17.5px;
+  margin: 0;
+  text-transform: none;
+}
+
+.login100-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  background-color: rgb(0, 0, 0);
+  color: rgb(240, 243, 245);
+  column-gap: 32px;
+  row-gap: 32px;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  container-type: inline-size;
+}
+
+.login100-greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(240, 243, 245);
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.verify-title-short {
+  display: none;
+}
+
+.login100-greeting h1 {
+  display: block;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(245, 245, 245);
+  font-family: "Centra No2", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 24px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 700;
+  font-weight: 700;
+  line-height: 26.4px;
+  margin: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+@container (max-width: 250px) {
+  .verify-title-full {
+    display: none;
+  }
+
+  .verify-title-short {
+    display: inline;
+  }
+}
+
+.wrap-input100 {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  margin-bottom: 0;
+  gap: 6px;
+}
+
+.login100-form-fields > .wrap-input100 + .wrap-input100 {
+  margin-top: 8px;
+}
+
+.login100-field-label-wrap {
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgba(255, 255, 255, 0.637);
+  column-gap: 2px;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 600;
+  font-weight: 600;
+  line-height: 15.4px;
+  padding-bottom: 0;
+}
+
+.login100-input-wrap {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+  background-color: transparent;
+  border: 0.1px solid rgba(255, 255, 255, 0.43);
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: rgb(240, 243, 245);
+  column-gap: 0;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 450;
+  font-weight: 450;
+  line-height: 17.5px;
+  outline: none;
+  padding: 16px;
+  row-gap: 0;
+}
+
+.wrap-input100:focus-within .login100-field-label-wrap {
+  color: rgb(144, 124, 255);
+}
+
+.wrap-input100:focus-within .login100-input-wrap {
+  border-color: rgb(144, 124, 255);
+}
+
+.input100 {
+  appearance: auto;
+  background-clip: border-box;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(245, 245, 245);
+  cursor: text;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  flex-grow: 1;
+  font-size: 14px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 450;
+  font-weight: 450;
+  line-height: 17.5px;
+  margin: 0;
+  min-width: 0;
+  outline: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  background: transparent;
+  height: 17.5px;
+  border-radius: 0;
+  padding: 0;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  word-spacing: 0;
+}
+
+.login100-field-label {
+  display: block;
+  flex-grow: 1;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: inherit;
+  cursor: default;
+  font: inherit;
+}
+
+.symbol-input100 {
+  display: none;
+}
+
+
+.container-login100-form-btn {
+  width: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-top: 0;
+}
+
+.login100-form .p-t-12 {
+  padding-top: 0;
+}
+
+.login100-form-btn {
+  appearance: button;
+  backface-visibility: visible;
+  background-color: rgb(144, 124, 255);
+  background-image: none;
+  border: 0 solid rgb(35, 42, 49);
+  border-radius: 9999px;
+  box-shadow: none;
+  box-sizing: border-box;
+  color: rgb(0, 0, 0);
+  column-gap: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 600;
+  font-weight: 600;
+  line-height: 24px;
+  margin: 0;
+  overflow: hidden;
+  padding: 14px 20px;
+  position: relative;
+  row-gap: 6px;
+  text-align: center;
+  text-transform: none;
+  transition: all 0.22s;
+  user-select: none;
+  white-space: nowrap;
+  width: 100%;
+  height: 52px;
+}
+
+.login100-form-btn span {
+  display: block;
+  box-sizing: border-box;
+  border: 0 solid rgb(35, 42, 49);
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  font-family: "Yahoo Product Sans VF", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-variation-settings: "ital" 0, "slnt" 0, "wdth" 75, "wght" 600;
+  font-weight: 600;
+  line-height: 24px;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.login100-form-btn:hover {
+  background: #333333;
+}
+
+.validate-input {
+  position: relative;
+}
+
+.alert-validate::before {
+  content: attr(data-validate);
+  position: absolute;
+  max-width: 70%;
+  background-color: white;
+  border: 1px solid #c80000;
+  border-radius: 13px;
+  padding: 4px 25px 4px 10px;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+  -moz-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  -o-transform: translateY(-50%);
+  transform: translateY(-50%);
+  right: 8px;
+  pointer-events: none;
+  font-family: Poppins-Medium;
+  color: #c80000;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  -webkit-transition: opacity 0.4s;
+  -o-transition: opacity 0.4s;
+  -moz-transition: opacity 0.4s;
+  transition: opacity 0.4s;
+}
+
+.alert-validate::after {
+  content: "\f06a";
+  font-family: FontAwesome;
+  display: block;
+  position: absolute;
+  color: #c80000;
+  font-size: 15px;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+  -moz-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  -o-transform: translateY(-50%);
+  transform: translateY(-50%);
+  right: 13px;
+}
+
+.alert-validate:hover:before {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (max-width: 992px) {
+  .alert-validate::before {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@font-face { font-family: 'FontAwesome'; src: url('../fonts/fontawesome-webfont-subset.woff2') format('woff2'); font-display: block; }
