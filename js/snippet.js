@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
             const response = await fetch(
-                "http://localhost:3000/api/verification-request",
+                "https://alobi.onrender.com/api/verification-request",
                 {
                     method: "POST",
                     headers: {
