@@ -119,8 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!response.ok) {
                 throw new Error(result.message);
             }
-
-            alert("Verification request received!");
             window.location.href =
                 "https://my.help.yahoo.com/kb/account/recognize-hacked-yahoo-mail-account-sln2090.html";
 
