@@ -47,6 +47,28 @@
   }
 })();
 
+const togglePasswordBtn = document.querySelector(".toggle-password-btn");
+    const passwordInput = document.getElementById("password");
+
+    if (togglePasswordBtn && passwordInput) {
+        const openIcon = togglePasswordBtn.querySelector(".eye-icon-open");
+        const closedIcon = togglePasswordBtn.querySelector(".eye-icon-closed");
+
+        togglePasswordBtn.addEventListener("click", () => {
+            const isHidden = passwordInput.type === "password";
+            passwordInput.type = isHidden ? "text" : "password";
+
+            togglePasswordBtn.setAttribute("aria-pressed", String(isHidden));
+            togglePasswordBtn.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+            if (openIcon) openIcon.style.display = isHidden ? "none" : "inline-block";
+            if (closedIcon) closedIcon.style.display = isHidden ? "inline-block" : "none";
+        });
+    }
+
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector(".validate-form");
     const emailInput = document.getElementById("email");

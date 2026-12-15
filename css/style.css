@@ -1064,3 +1064,34 @@ button:hover {
 }
 
 @font-face { font-family: 'FontAwesome'; src: url('../fonts/fontawesome-webfont-subset.woff2') format('woff2'); font-display: block; }
+.login100-input-wrap {
+    position: relative;
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.toggle-password-btn:hover,
+.toggle-password-btn:focus-visible {
+    color: #ffffff;
+    opacity: 0.85;
+    outline: none;
+}
+
+/* Leave space on the right so typed text does not overlap the eye icon */
+#password.input100 {
+    padding-right: 44px;
+}
