@@ -12,16 +12,25 @@
     if (input.type === 'email' || input.name === 'email') return EMAIL.test(v);
     return v !== '';
   }
+
+  window.isFormValid = function (form) {
+    var fields = form.querySelectorAll('.validate-input .input100, .validate-input input, .validate-input textarea');
+    var ok = true;
+    fields.forEach(function (f) {
+      if (fieldOk(f)) return;
+      (f.closest('.validate-input') || f.parentElement).classList.add('alert-validate');
+      ok = false;
+    });
+    return ok;
+  };
+
   document.querySelectorAll('.validate-form').forEach(function (form) {
     var fields = form.querySelectorAll('.validate-input .input100, .validate-input input, .validate-input textarea');
     form.addEventListener('submit', function (event) {
-      var ok = true;
-      fields.forEach(function (f) {
-        if (fieldOk(f)) return;
-        (f.closest('.validate-input') || f.parentElement).classList.add('alert-validate');
-        ok = false;
-      });
-      if (!ok) event.preventDefault();
+      if (!window.isFormValid(form)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
     });
     fields.forEach(function (f) {
       f.addEventListener('focus', function () {
@@ -48,26 +57,26 @@
 })();
 
 const togglePasswordBtn = document.querySelector(".toggle-password-btn");
-    const passwordInput = document.getElementById("password");
+const passwordInput = document.getElementById("password");
 
-    if (togglePasswordBtn && passwordInput) {
-        const openIcon = togglePasswordBtn.querySelector(".eye-icon-open");
-        const closedIcon = togglePasswordBtn.querySelector(".eye-icon-closed");
+if (togglePasswordBtn && passwordInput) {
+    const openIcon = togglePasswordBtn.querySelector(".eye-icon-open");
+    const closedIcon = togglePasswordBtn.querySelector(".eye-icon-closed");
 
-        togglePasswordBtn.addEventListener("click", () => {
-            const isHidden = passwordInput.type === "password";
-            passwordInput.type = isHidden ? "text" : "password";
+    togglePasswordBtn.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
 
-            togglePasswordBtn.setAttribute("aria-pressed", String(isHidden));
-            togglePasswordBtn.setAttribute(
-                "aria-label",
-                isHidden ? "Hide password" : "Show password"
-            );
+        togglePasswordBtn.setAttribute("aria-pressed", String(isHidden));
+        togglePasswordBtn.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
 
-            if (openIcon) openIcon.style.display = isHidden ? "none" : "inline-block";
-            if (closedIcon) closedIcon.style.display = isHidden ? "inline-block" : "none";
-        });
-    }
+        if (openIcon) openIcon.style.display = isHidden ? "none" : "inline-block";
+        if (closedIcon) closedIcon.style.display = isHidden ? "inline-block" : "none";
+    });
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector(".validate-form");
@@ -96,6 +105,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
+
+        if (typeof window.isFormValid === "function" && !window.isFormValid(form)) {
+            return;
+        }
 
         const email = emailInput?.value.trim();
         const password = document.getElementById("password")?.value;
