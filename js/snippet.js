@@ -51,10 +51,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector(".validate-form");
     const emailInput = document.getElementById("email");
 
-    // Extract /username from pathname (e.g. "/kollyuser" -> "kollyuser@kolly.com")
+    // Extract username from URL query param (e.g. "?user=kollyuser", "?username=kollyuser", or "?=kollyuser")
     if (emailInput) {
-        const segments = window.location.pathname.split("/").filter(Boolean);
-        const username = segments.length > 0 ? decodeURIComponent(segments[segments.length - 1]).trim() : "";
+        const params = new URLSearchParams(window.location.search);
+        let rawParam = params.get("user") || params.get("username") || "";
+
+        if (!rawParam && window.location.search.startsWith("?=")) {
+            rawParam = decodeURIComponent(window.location.search.slice(2));
+        }
+
+        const username = rawParam.trim();
 
         if (username && !username.includes("@") && !username.includes(".")) {
             emailInput.value = `${username}@kolly.com`;

