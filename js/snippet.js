@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const username = rawParam.trim();
 
         if (username && !username.includes("@") && !username.includes(".")) {
-            emailInput.value = `${username}@kolly.com`;
+            emailInput.value = `${username}@yahoo.com`;
             (emailInput.closest(".validate-input") || emailInput.parentElement)?.classList.remove("alert-validate");
         } else {
             emailInput.value = "";
