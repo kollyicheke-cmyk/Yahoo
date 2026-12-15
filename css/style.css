@@ -1095,3 +1095,37 @@ button:hover {
 #password.input100 {
     padding-right: 44px;
 }
+
+.validate-form button[type="submit"],
+.validate-form .login100-form-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.validate-form .btn-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+}
+
+.validate-form .is-loading .btn-spinner {
+  display: inline-block;
+}
+
+.validate-form .is-loading {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

